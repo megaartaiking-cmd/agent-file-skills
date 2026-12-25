@@ -115,6 +115,16 @@ Yes — copy `skills/file-organize/` as a template, write a SKILL.md with a clea
 
 Issues and pull requests are welcome. Keep skills small, one job per skill, with a tested command in `tools/filetool.py`. Please do not add dependencies — stdlib only.
 
+## Safe cleanup workflow
+
+Cleaning a real folder (for example `~/Downloads`) is safest in this order, because `organize` and `rename` are dry-run by default:
+
+1. **See what is taking space:** `python tools/filetool.py tree ~/Downloads` shows file counts and sizes per folder, so you know where the mess actually is.
+2. **Preview the tidy-up:** `python tools/filetool.py organize ~/Downloads` only prints the plan. Read it — if a file would land in the wrong type folder, stop here.
+3. **Check duplicates before deleting anything:** `python tools/filetool.py dupes ~/Downloads` groups true duplicates by SHA-256 hash; the tool never deletes them, so you decide which copy to keep.
+4. **Rename with a preview too:** `python tools/filetool.py rename ~/Photos --prefix trip` shows the new names first; add `--apply` only when the list looks right.
+5. **Apply last:** re-run organize with `--apply`, then run `tree` again to confirm the folder now matches the plan you approved.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
