@@ -125,6 +125,20 @@ Cleaning a real folder (for example `~/Downloads`) is safest in this order, beca
 4. **Rename with a preview too:** `python tools/filetool.py rename ~/Photos --prefix trip` shows the new names first; add `--apply` only when the list looks right.
 5. **Apply last:** re-run organize with `--apply`, then run `tree` again to confirm the folder now matches the plan you approved.
 
+## Naming files so you can find them later
+
+A folder stays searchable when every name answers three questions: when, what, and which version. A simple pattern that sorts well in any file manager is `YYYY-MM-DD_topic_v1.ext`.
+
+For example:
+
+- `IMG_4821.jpg` becomes `2026-12-31_lion-thumbnail_v1.jpg`
+- `final final report.pdf` becomes `2026-12-20_client-report_v3.pdf`
+- `download (2).zip` becomes `2026-11-05_backup-photos_v1.zip`
+
+Use hyphens instead of spaces, keep the topic to two to four words, and only bump the version when the content actually changes — `v2` should mean a real revision, not just another copy. Putting the date first means alphabetical sorting is also chronological sorting, so the newest work is always at the bottom of the list.
+
+Before renaming a whole batch, run the rename as a preview first — rename is dry-run by default in this tool — and read the old-to-new list carefully. If two files would collide on the same new name, the tool skips the clash rather than overwriting anything, so check the preview for skipped files and adjust the version or topic for those before you apply.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
